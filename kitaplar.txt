@@ -1,0 +1,4 @@
+101|Suc ve Ceza|Dostoyevski|687
+102|Simyaci|Paulo Coelho|184
+103|1984|George Orwell|352
+104|Kurk Mantolu Madonna|Sabahattin Ali|160
