@@ -5,23 +5,23 @@
 
 // Siralama algoritmalarinin karsilastirma ve takas/kaydirma
 struct SiralamaIstatistik {
-    int karsilastirmaSayisi;
-    int islemSayisi; //Elemanların yer değiştirmek için kaç kez takas edildiğini(buble ve quick) kaydırıldığını(insertion) tutar.
+    int karsilastirmaSayisi; //elemanlarin kac kez kiyaslandigi
+    int islemSayisi; //siralamada elemanlarin bellekte kac kez yer degistirdigi
 };
 
 // birinci bagli listedeki kitaplari dinamik diziye aktarir. modül 1 ile kopru
 KitapDugum* listedenDiziyeAktar(KitapDugum* head, int& boyut);
 
-// kitap dizisinisayfa sayisina gore kucukten buyuge bubble sort(kabarcik siralamasi) ile siralar
-SiralamaIstatistik bubbleSortSayfa(KitapDugum dizi[], int boyut);
+// Siralama algoritmalari
+SiralamaIstatistik bubbleSortSayfa(KitapDugum dizi[], int boyut); // kitaplari sayfa sayisina gore kucukten buyuge bubble sort(kabarcik siralamasi) ile siralar
+SiralamaIstatistik insertionSortSayfa(KitapDugum dizi[], int boyut); //eklemeli siralama
+SiralamaIstatistik quickSortId(KitapDugum dizi[], int sol, int sag); //Hizli siralama dizinin baslangic (sol) ve bitis (sag) indekslerini parametre olarak alıyor
+
+int binarySearchId(const KitapDugum dizi[], int boyut, int arananId, int& adimSayisi); //ikili arama algoritmasi ıd ye gore sirali dizi gerektirir
 
 // dizideki kitaplari ekrana listeler
 void kitapDizisiYazdir(const KitapDugum dizi[], int boyut); // const verileri sadece okur degistirmez
-void modul3Menu(KitapDugum* head); // void geriye deger dondurmez
-
-// 30 kasim 3 aralik da eklenecek diger fonksiyonlar
-SiralamaIstatistik insertionSortSayfa(KitapDugum dizi[], int boyut);
-SiralamaIstatistik quickSortId(KitapDugum dizi[], int sol, int sag);
-int binarySearchId(const KitapDugum dizi[], int boyut, int arananId, int& adimSayisi);
+void modul3Menu(); //konsol menusu
+void modul3DemoCalistir(); // void geriye deger dondurmez
 
 #endif // MODUL3_H
