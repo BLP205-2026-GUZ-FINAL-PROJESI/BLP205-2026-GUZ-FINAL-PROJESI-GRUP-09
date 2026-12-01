@@ -1,7 +1,7 @@
 #include <iostream>
 #include <iomanip>
 #include <limits>
-#include "modul3.h" 
+#include "modul3.h"
 
 using namespace std;
 
@@ -18,16 +18,16 @@ KitapDugum* listedenDiziyeAktar(KitapDugum* head, int& boyut) {
         return nullptr;
     }
 
-    KitapDugum* dizi = new KitapDugum[boyut]; 
+    KitapDugum* dizi = new KitapDugum[boyut];
     temp = head;
     for (int i = 0; i < boyut; i++) {
-        dizi[i] = *temp;  
-        dizi[i].next = nullptr;  
+        dizi[i] = *temp;
+        dizi[i].next = nullptr;
         dizi[i].prev = nullptr;
         temp = temp->next;
     }
 
-    return dizi;  
+    return dizi;
 }
 
 //Sayfa sayisina gore kucukten buyuge siralar kabarcik siralama
@@ -40,9 +40,9 @@ SiralamaIstatistik bubbleSortSayfa(KitapDugum dizi[], int boyut) {
 
     for (int i = 0; i < boyut - 1; i++) {
         bool takasOldu = false;
-        for (int j = 0; j < boyut - i - 1; j++) { 
+        for (int j = 0; j < boyut - i - 1; j++) {
             istatistik.karsilastirmaSayisi++;
-            if (dizi[j].sayfaSayisi > dizi[j + 1].sayfaSayisi) { 
+            if (dizi[j].sayfaSayisi > dizi[j + 1].sayfaSayisi) {
                 KitapDugum gecici = dizi[j];
                 dizi[j] = dizi[j + 1];
                 dizi[j + 1] = gecici;
@@ -80,7 +80,7 @@ SiralamaIstatistik insertionSortSayfa(KitapDugum dizi[], int boyut) {
                 break;
             }
         }
-        dizi[j + 1] = anahtar; 
+        dizi[j + 1] = anahtar;
     }
 
     return istatistik;
@@ -89,7 +89,7 @@ SiralamaIstatistik insertionSortSayfa(KitapDugum dizi[], int boyut) {
 //quick hizli siralama, bol ve yonet
 namespace {
     int quickSortBolumle(KitapDugum dizi[], int sol, int sag, SiralamaIstatistik& istatistik) {
-        int pivotId = dizi[sag].kitapId; 
+        int pivotId = dizi[sag].kitapId;
         int i = sol - 1;
 
         for (int j = sol; j < sag; j++) {
@@ -125,7 +125,7 @@ namespace {
 }
 
 // kitap id sine gore kucukten buyuge siralar
-SiralamaIstatistik quickSortId(KitapDugum dizi[], int sol, int sag) { 
+SiralamaIstatistik quickSortId(KitapDugum dizi[], int sol, int sag) {
     SiralamaIstatistik istatistik = {0, 0};
 
     if (dizi == nullptr || sol >= sag || sol < 0) {
@@ -137,7 +137,7 @@ SiralamaIstatistik quickSortId(KitapDugum dizi[], int sol, int sag) {
 }
 
 //Kitap id sine gore sirali dizide ikili arama yapar
-int binarySearchId(const KitapDugum dizi[], int boyut, int arananId, int& adimSayisi) { 
+int binarySearchId(const KitapDugum dizi[], int boyut, int arananId, int& adimSayisi) {
     adimSayisi = 0;
 
     if (dizi == nullptr || boyut <= 0) {
@@ -156,11 +156,11 @@ int binarySearchId(const KitapDugum dizi[], int boyut, int arananId, int& adimSa
         } else if (dizi[orta].kitapId < arananId) {
             sol = orta + 1;
         } else {
-            sag = orta - 1; 
+            sag = orta - 1;
         }
     }
 
-    return -1; 
+    return -1;
 }
 
 // Dizideki kitaplari tablo halinde ekrana yazdirir
@@ -171,14 +171,14 @@ void kitapDizisiYazdir(const KitapDugum dizi[], int boyut) {
     }
 
     cout << "\n--------------------------------------------------------------------------" << endl;
-    cout << left << setw(8) << "ID"  
-         << setw(30) << "Kitap Adi"  
+    cout << left << setw(8) << "ID"
+         << setw(30) << "Kitap Adi"
          << setw(25) << "Yazar Adi"
          << setw(10) << "Sayfa" << endl;
     cout << "--------------------------------------------------------------------------" << endl;
 
     for (int i = 0; i < boyut; i++) {
-        cout << left << setw(8) << dizi[i].kitapId 
+        cout << left << setw(8) << dizi[i].kitapId
              << setw(30) << dizi[i].kitapAdi
              << setw(25) << dizi[i].yazarAdi
              << setw(10) << dizi[i].sayfaSayisi << endl;
