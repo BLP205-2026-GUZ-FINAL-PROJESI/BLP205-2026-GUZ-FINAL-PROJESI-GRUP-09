@@ -48,6 +48,8 @@ namespace {
                 return secim;
             }
 
+            if (cin.eof() || cin.bad()) return -1;
+
             cout << "Hatali secim! 0 ile " << DUGUM_SAYISI - 1
                  << " arasinda bir numara girin.\n";
 
@@ -184,6 +186,7 @@ void bfsGezinme() {
     grafKontrolEt();
     birimleriYazdir();
     int baslangic = birimSec("BFS baslangic birimi numarasi: ");
+    if (baslangic < 0) return;
     bfsCalistir(baslangic, false);
 }
 
@@ -191,6 +194,7 @@ void dfsGezinme() {
     grafKontrolEt();
     birimleriYazdir();
     int baslangic = birimSec("DFS baslangic birimi numarasi: ");
+    if (baslangic < 0) return;
     dfsCalistir(baslangic, false);
 }
 
@@ -199,7 +203,9 @@ void dijkstraEnKisaYol() {
     birimleriYazdir();
 
     int baslangic = birimSec("Baslangic birimi numarasi: ");
+    if (baslangic < 0) return;
     int hedef = birimSec("Hedef birimi numarasi: ");
+    if (hedef < 0) return;
 
     const int INF = numeric_limits<int>::max();
     int uzaklik[DUGUM_SAYISI];
@@ -267,4 +273,39 @@ void HizliTaramaDemo() {
     cout << "\nGrafin tum dugumleri DFS mantigiyla taraniyor.\n";
     cout << "Baslangic dugumu: " << birimler[0] << '\n';
     dfsCalistir(0, true);
+}
+
+void modul4Menu() {
+    while (cin) {
+        cout << "\n========================================\n";
+        cout << "     KAMPUS ROTA ANALIZ SISTEMI\n";
+        cout << "     BLP 205 - MODUL 4\n";
+        cout << "========================================\n";
+        cout << "1. Komsuluk matrisini yazdir\n";
+        cout << "2. BFS gezinme\n";
+        cout << "3. DFS gezinme\n";
+        cout << "4. Dijkstra en kisa yol\n";
+        cout << "5. Hizli tarama demosu\n";
+        cout << "0. Ana menuye don\n";
+        cout << "Seciminiz: ";
+
+        int secim;
+        if (!(cin >> secim)) {
+            if (cin.eof() || cin.bad()) return;
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Lutfen sayisal bir secim girin.\n";
+            continue;
+        }
+
+        switch (secim) {
+            case 1: matrisYazdir(); break;
+            case 2: bfsGezinme(); break;
+            case 3: dfsGezinme(); break;
+            case 4: dijkstraEnKisaYol(); break;
+            case 5: HizliTaramaDemo(); break;
+            case 0: return;
+            default: cout << "Gecersiz secim!\n";
+        }
+    }
 }

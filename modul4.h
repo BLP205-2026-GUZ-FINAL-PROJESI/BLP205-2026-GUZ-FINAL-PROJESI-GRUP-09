@@ -6,15 +6,11 @@
 //
 // Grup projesine entegrasyon:
 //   #include "modul4.h"
-//   komsuListesiOlustur(); // program baslarken bir kez cagir
-//   matrisYazdir();
-//   bfsGezinme();
-//   dfsGezinme();
-//   dijkstraEnKisaYol();
-//   HizliTaramaDemo();
+//   modul4Menu(); // ana menudeki Modul 4 seceneginden cagir
 //
 // Bu modul kendi main() fonksiyonunu icermez.
 
+void modul4Menu();
 void komsuListesiOlustur();
 void matrisYazdir();
 void bfsGezinme();

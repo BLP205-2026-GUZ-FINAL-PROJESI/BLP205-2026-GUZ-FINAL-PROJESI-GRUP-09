@@ -18,16 +18,11 @@ g++ -std=c++11 test_modul4.cpp modul4.cpp -o modul4
 GRUP PROJESINE ENTEGRASYON
 1. modul4.h ve modul4.cpp dosyalarini ortak GitHub deposuna ekleyin.
 2. Ana programda #include "modul4.h" yazin.
-3. Program baslangicinda komsuListesiOlustur() fonksiyonunu bir kez cagirin.
-4. Ana menude ilgili seceneklerde su fonksiyonlari cagirin:
-   matrisYazdir();
-   bfsGezinme();
-   dfsGezinme();
-   dijkstraEnKisaYol();
-   HizliTaramaDemo();
-5. test_modul4.cpp dosyasini grup projesine EKLEMEYIN. Bu dosya yalnizca
+3. Ana menudeki Modul 4 seceneginden modul4Menu() fonksiyonunu cagirin.
+   0 secenegi kontrolu ana menuye geri verir.
+4. test_modul4.cpp dosyasini grup projesine EKLEMEYIN. Bu dosya yalnizca
    tek basina test etmek icindir; cunku kendi main() fonksiyonu vardir.
-6. Grup projesinde modul4.cpp dosyasini derleme projesine ekleyin.
+5. Grup projesinde modul4.cpp dosyasini derleme projesine ekleyin.
 
 NOTLAR
 - Kod C++11 uyumludur ve Embarcadero Dev-C++ ile derlenebilecek sekilde yazilmistir.
