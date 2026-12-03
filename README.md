@@ -1,23 +1,31 @@
-# BLP205-2026-GUZ-FINAL-PROJESI-GRUP-09
-## Kampüs Kütüphanesi ve Öğrenci Hizmetleri Otomasyonu
-
-**Üniversite:** Doğuş Üniversitesi - Bilgisayar Programcılığı  
-**Ders:** BLP 205 - Veri Yapıları (2026-2027 Güz Dönemi)  
-**Programlama Dili:** C++ (C++11 ve üzeri)  
-**Son Teslim Tarihi:** 6 Aralık 2026  
+# BLP 205 Veri Yapıları ve Algoritmalar — Final Projesi (Grup 09)
+**Doğuş Üniversitesi Meslek Yüksekokulu — Bilgisayar Programcılığı**  
+**Proje Konusu:** Kampüs Kütüphane ve Öğrenci Hizmetleri Yönetim Sistemi
 
 ---
 
-### Projenin Amacı
-Bu proje, Veri Yapıları dersinde işlenen temel veri yapıları ve algoritmaların (Çift Yönlü Bağlı Liste, Tek Yönlü Dairesel Bağlı Liste, Yığın, Kuyruk, Sıralama/Arama Algoritmaları ve Graf) tek bir C++ konsol uygulamasında birleştirilerek bir kampüs kütüphanesi otomasyonu geliştirilmesini amaçlamaktadır.
+## Proje Hakkında
+Bu proje, temel ve ileri düzey veri yapılarının (`Doubly Linked List`, `Circular Linked List`, `Stack`, `Queue`, `Graph`) ve klasik sıralama/arama algoritmalarının (`Bubble Sort`, `Insertion Sort`, `Quick Sort`, `Binary Search`, `BFS`, `DFS`, `Dijkstra`) tek bir C++ konsol uygulaması altında entegre biçimde çalışmasını sağlayan modüler bir kütüphane ve kampüs yönetim sistemidir.
 
-### Modüller ve Veri Yapıları
-- **Modül 1:** Çift yönlü doğrusal bağlı liste (Kitap kataloğu), tek yönlü dairesel bağlı liste (Duyuru panosu) ve dosya işlemleri (`fstream`).
-- **Modül 2:** Bağlı liste tabanlı Yığın / Stack (İşlem geçmişi) ve Kuyruk / Queue (Ödünç kitap sırası).
-- **Modül 3:** Dizi üzerinde Bubble Sort, Insertion Sort, Quick Sort ve Binary Search algoritmaları.
-- **Modül 4:** 2B Komşuluk Matrisi ile Graf temsili, BFS, DFS ve Dijkstra en kısa kampüs rotası.
+---
 
-### Derleme ve Çalıştırma (Geliştirme Aşamasında)
-```bash
-g++ -std=c++11 main.cpp modul1.cpp modul2.cpp modul3.cpp modul4.cpp -o kutuphane
-./kutuphane
+## Dosya ve Modül Yapısı
+
+| Dosya | Modül / Görev | Kullanılan Veri Yapıları ve Algoritmalar |
+| :--- | :--- | :--- |
+| `ortak_yapilar.h` | Ortak Veri Modelleri | `KitapDugum`, `DuyuruDugum`, `IslemDugum`, `OgrenciDugum` yapıları ve ortak prototipler |
+| `main.cpp` | Ana Menü & Entegrasyon | Tüm modüllerin başlatılması, ana menü yönetimi ve 4 modüllü Hızlı Tam Demo |
+| `modul1.h` / `modul1.cpp` | **Modül 1:** Katalog ve Duyuru Yönetimi | Çift Yönlü Bağlı Liste (`Doubly Linked List`), Dairesel Bağlı Liste (`Circular Linked List`), Dosya I/O (`kitaplar.txt`) |
+| `modul2.h` / `modul2.cpp` | **Modül 2:** İşlem Geçmişi ve Ödünç Sırası | Bağlı Liste Tabanlı Yığın (`Stack` - LIFO) ve Kuyruk (`Queue` - FIFO) |
+| `modul3.h` / `modul3.cpp` | **Modül 3:** Sıralama ve Arama Motoru | Dinamik Dizi Dönüşümü, `Bubble Sort`, `Insertion Sort`, `Quick Sort`, `Binary Search` ve performans analizi |
+| `modul4.h` / `modul4.cpp` | **Modül 4:** Kampüs Rota ve Erişim Analizi | Komşuluk Listesi ve Matrisi (`Graph`), `BFS`, `DFS`, `Dijkstra` En Kısa Yol Algoritması |
+
+---
+
+## Kurulum ve Çalıştırma (Dev-C++ / MinGW)
+
+1. Depodaki tüm `.h` ve `.cpp` dosyalarının aynı ana dizinde bulunduğundan emin olun.
+2. **`BLP205_Kutuphane.dev`** proje dosyasını **Embarcadero Dev-C++** ile açın.
+3. Sol taraftaki **Project** ağacında `main.cpp`, `modul1.cpp`, `modul2.cpp`, `modul3.cpp` ve `modul4.cpp` dosyalarının ekli olduğunu doğrulayın.
+4. **`F11` (Derle ve Çalıştır)** tuşuna basarak programı başlatın.
+5. Ana menüden **`[5] HIZLI TAM DEMO`** seçeneğini girerek tüm modüllerin entegre çalışmasını tek seferde test edebilirsiniz.

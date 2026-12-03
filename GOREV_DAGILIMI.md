@@ -1,19 +1,43 @@
-# BLP 205 Veri Yapıları Final Projesi - Görev Dağılımı
+BLP 205 Veri Yapıları ve Algoritmalar — Final Projesi Görev Dağılımı
 
-**Ders:** BLP 205 - Veri Yapıları (2026-2027 Güz Dönemi)  
-**Proje:** Kampüs Kütüphanesi ve Öğrenci Hizmetleri Otomasyonu  
-**Grup:** Grup 09  
-**GitHub Deposu:** BLP205-2026-GUZ-FINAL-PROJESI-GRUP-09  
+Kurum: Doğuş Üniversitesi Meslek Yüksekokulu — Bilgisayar Programcılığı
+Grup: Grup 09
+Proje Konusu: Kampüs Kütüphane ve Öğrenci Hizmetleri Yönetim Sistemi
 
-## Ekip Üyeleri ve Sorumluluk Tablosu
+1. Ekip Üyeleri ve Sorumlulukları
 
-| Öğrenci Adı Soyadı | Öğrenci No | GitHub Kullanıcı Adı | Ana Sorumluluk | Sorumlu Olduğu Dosyalar ve Fonksiyonlar | Test Ettiği Bölümler ve Ortak Çalışmalar |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Edanur Keleş** | `202507012069` | **Modül 1:** Bağlı Listeler ve Dosya İşlemleri | `veri_modelleri.h`, `modul1.h`, `modul1.cpp`<br>• `kitapBasaEkle()`, `kitapSonaEkle()`, `kitapArayaEkle()`, `kitapSil()`<br>• `ileriListele()`, `geriListele()`, `katalogAnaliz()`<br>• `duyuruEkle()`, `duyuruListele()`<br>• `dosyayaYaz()`, `dosyadanOku()` | Boş liste kontrolleri, ilk/orta/son düğüm silme, dairesel liste tam tur testi ve dinamik bellek (`delete`) temizliği. |
-| **Azra İrem Kalyoncuoğlu** | `202507012020` | **Modül 2:** Yığın (Stack) ve Kuyruk (Queue) | `modul2.h`, `modul2.cpp`, `main.cpp`<br>• `stackPush()`, `stackPop()`, `stackPeek()`, `stackListele()`<br>• `queueEnqueue()`, `queueDequeue()`, `queueListele()`<br>• Ana menü ve hatalı giriş kontrolleri | Boş yığın ve boş kuyruk sınır durumları, FIFO/LIFO sırası doğrulaması ve `README.md` güncellemeleri. |
-| **Zeynep Özdil** | `202507012023` | **Modül 3:** Sıralama ve Arama Algoritmaları | `modul3.h`, `modul3.cpp`<br>• `listedenDiziyeAktar()`<br>• `bubbleSortSayfa()`<br>• `insertionSortSayfa()`<br>• `quickSortID()`<br>• `binarySearchID()`<br>• `ornekVerileriYukle()` | Karşılaştırma ve takas/kaydırma sayaçlarının doğrulanması, bulunan ve bulunamayan ID ile Binary Search testleri. Modül 1 veri yapısıyla entegrasyon. |
-| **Berfin Rümeysa Sevgül** | `202507012107` | **Modül 4:** Graf ve Kampüs Rota Analizi | `modul4.h`, `modul4.cpp`<br>• `komsulukMatrisiOlustur()`, `matrisYazdir()`<br>• `bfsGezinme()`, `dfsGezinme()`<br>• `dijkstraEnKisaYol()`<br>• `hizliTamDemo()` | Kampüs birimleri arası en kısa yol rota adımları testi, `TEST_SENARYOLARI.md` ve uygulama ekran görüntüleri. |
+Edanur Keleş - 202507012069 - Modül 1 (Katalog, Duyuru Yönetimi ve Dosya İşlemleri)
 
-## Ortak Çalışma ve Entegrasyon Süreci
-- Tüm ekip üyeleri kendi sorumluluk alanlarındaki kodları kendi GitHub hesapları üzerinden anlamlı commit mesajlarıyla depoya yükler.
-- Ana menü entegrasyonu, modüller arası veri aktarımı ve teslim öncesi sınır durum testleri ekip olarak birlikte doğrulanır.
+Teslim Edilen Dosyalar: modul1.h, modul1.cpp, kitaplar.txt
+
+Görev Tanımı: Çift yönlü bağlı liste (Doubly Linked List) ile kitap ekleme, silme, ileri/geri listeleme ve sayfa istatistikleri; dairesel bağlı liste (Circular Linked List) ile duyuru yönetimi ve fstream kullanarak kalıcı dosya okuma/yazma işlemleri gerçekleştirilmiştir.
+
+Azra İrem Kalyoncuoğlu - 202507012020 - Modül 2 (İşlem Geçmişi ve Ödünç Bekleme Sırası)
+
+Teslim Edilen Dosyalar: modul2.h, modul2.cpp
+
+Görev Tanımı: Bağlı liste tabanlı yığın (Stack - LIFO) yapısı ile sistemdeki işlemlerin kayıt altına alınması ve son işlemin geri alınması (Pop/Undo); bağlı liste tabanlı kuyruk (Queue - FIFO) yapısı ile kitap bekleyen öğrencilerin sıraya alınıp yönetilmesi sağlanmıştır.
+
+Zeynep Özdil - 202507012023 - Modül 3 (Sıralama, Arama Motoru ve Sistem Entegrasyonu)
+
+Teslim Edilen Dosyalar: modul3.h, modul3.cpp, main.cpp, BLP205_Kutuphane.dev
+
+Görev Tanımı: Modül 1'deki bağlı listeden dinamik dizi oluşturulmuş; Bubble Sort, Insertion Sort, Quick Sort sıralama algoritmaları, Binary Search ikili arama algoritması ve karşılaştırma/takas performans analizi kodlanmıştır. Ayrıca 4 modülün tek bir ana menü ve "Hızlı Tam Demo" altında birleştirilmesi, derleme hatalarının giderilmesi ve proje dokümantasyonu tamamlanmıştır.
+
+Berfin Rümeysa Sevgül - 202507012107 - Modül 4 (Kampüs Rota ve Erişim Analizi)
+
+Teslim Edilen Dosyalar: modul4.h, modul4.cpp
+
+Görev Tanımı: Kampüs binaları arasındaki bağlantılar komşuluk listesi ve komşuluk matrisi (Graph) yapısında modellenmiş; genişlik öncelikli arama (BFS), derinlik öncelikli arama (DFS) ve iki nokta arasındaki en kısa mesafeyi hesaplayan Dijkstra algoritması geliştirilmiştir.
+
+2. Ortak Sorumluluklar
+
+Ortak Veri Modelleri (ortak_yapilar.h): Tüm ekip üyelerinin modülleri arasında veri aktarımını sağlayan KitapDugum, DuyuruDugum, IslemDugum ve OgrenciDugum yapıları ile modüller arası köprü fonksiyonları ekip olarak belirlenen standartlara göre ortaklaştırılmıştır.
+
+3. Proje Süreci ve Kontrol Noktaları
+
+1. Hafta (Tamamlandı): GitHub deposunun oluşturulması, ekip dallarının (branch) açılması ve ortak_yapilar.h veri yapıları şemasının belirlenmesi.
+
+2. Hafta (Tamamlandı): Modül 1, Modül 2, Modül 3 ve Modül 4 kodlarının bireysel dallarda geliştirilmesi ve birim testlerinin yapılması.
+
+3 Aralık (Tamamlandı): Tüm modüllerin main dalında birleştirilmesi, uçtan uca entegrasyon testlerinin doğrulanması ve proje dokümantasyonunun teslim edilmesi.
