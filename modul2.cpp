@@ -10,6 +10,8 @@ namespace {
     OgrenciDugum* queueRear = nullptr;
 }
 
+// --- STACK (LIFO) ISLEMLERI ---
+
 bool islemYiginiBosMu() {
     return stackTop == nullptr;
 }
@@ -59,7 +61,10 @@ void islemGecmisiniListele() {
         mevcut = mevcut->next;
         sira++;
     }
+    cout << "Toplam islem: " << (sira - 1) << endl;
 }
+
+// --- QUEUE (FIFO) ISLEMLERI ---
 
 bool oduncKuyruguBosMu() {
     return queueFront == nullptr;
@@ -117,7 +122,10 @@ void bekleyenKuyruguListele() {
         mevcut = mevcut->next;
         sira++;
     }
+    cout << "Toplam bekleyen ogrenci: " << (sira - 1) << endl;
 }
+
+// --- YARDIMCI, DEMO VE MENU FONKSIYONLARI ---
 
 int tamSayiOku(const string& mesaj) {
     int deger;
@@ -126,6 +134,9 @@ int tamSayiOku(const string& mesaj) {
         if (cin >> deger) {
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             return deger;
+        }
+        if (cin.eof()) {
+            return 0;
         }
         cout << "[Hata] Lutfen gecerli bir tam sayi giriniz." << endl;
         cin.clear();
@@ -138,6 +149,9 @@ string satirOku(const string& mesaj) {
     while (true) {
         cout << mesaj;
         getline(cin, girdi);
+        if (cin.eof() && girdi.empty()) {
+            return "";
+        }
         if (!girdi.empty()) {
             return girdi;
         }
@@ -148,13 +162,13 @@ string satirOku(const string& mesaj) {
 void modul2OrnekVeriYukle() {
     modul2BellekTemizle();
 
-    oduncKuyrugunaEkle("2025101", "Ahmet Yilmaz", "Suc ve Ceza");
-    oduncKuyrugunaEkle("2025102", "Elif Kaya", "Veri Yapilari ve Algoritmalar");
-    oduncKuyrugunaEkle("2025103", "Mert Demir", "C++ Programlama");
+    oduncKuyrugunaEkle("2025101", "Erva Acar", "Deli");
+    oduncKuyrugunaEkle("2025102", "Aras Demir", "Veri Yapilari ve Algoritmalar");
+    oduncKuyrugunaEkle("2025103", "Tuana Kaya", "C++ Programlama");
 
-    islemYigininaEkle("Ornek odunc sirasi kaydi eklendi: 2025101 - Ahmet Yilmaz");
-    islemYigininaEkle("Ornek odunc sirasi kaydi eklendi: 2025102 - Elif Kaya");
-    islemYigininaEkle("Ornek odunc sirasi kaydi eklendi: 2025103 - Mert Demir");
+    islemYigininaEkle("Ornek odunc sirasi kaydi eklendi: 2025101 - Erva Acar");
+    islemYigininaEkle("Ornek odunc sirasi kaydi eklendi: 2025102 - Aras Demir");
+    islemYigininaEkle("Ornek odunc sirasi kaydi eklendi: 2025103 - Tuana Kaya");
 
     cout << "[OK] Modul 2 icin ornek kuyruk ve islem gecmisi verileri yuklendi." << endl;
 }
@@ -175,7 +189,7 @@ void modul2DemoCalistir() {
         cout << "[Dequeue] Siradaki ogrenciye kitap verildi: "
              << hizmetAlan.ogrenciNo << " - " << hizmetAlan.adSoyad
              << " (" << hizmetAlan.talepEdilenKitap << ")" << endl;
-        islemYigininaEkle("Odunc verildi ve kuyruktan cikarildi: " + hizmetAlan.ogrenciNo);
+        islemYigininaEkle("Odunc verildi (Dequeue): " + hizmetAlan.ogrenciNo + " - " + hizmetAlan.talepEdilenKitap);
     }
 
     string geriAlinanIslem;
@@ -195,16 +209,12 @@ void modul2BellekTemizle() {
     OgrenciDugum geciciOgrenci;
     while (siradakiOgrenciyiCikar(geciciOgrenci)) {
     }
-
-    stackTop = nullptr;
-    queueFront = nullptr;
-    queueRear = nullptr;
 }
 
 void modul2Menu() {
     int secim = -1;
     do {
-        cout << "\n[MODUL 2: YIGIN (STACK) & KUYRUK (QUEUE)]" << endl;
+        cout << "\n--MODUL 2: YIGIN (STACK) & KUYRUK (QUEUE)--" << endl;
         cout << "1. Odunc Sirasina Ogrenci Ekle (Queue Enqueue)" << endl;
         cout << "2. Siradaki Ogrenciye Kitap Ver ve Cikar (Queue Dequeue)" << endl;
         cout << "3. Bekleyen Ogrenci Kuyrugunu Listele (FIFO)" << endl;
@@ -215,46 +225,59 @@ void modul2Menu() {
 
         secim = tamSayiOku("Alt Seciminiz: ");
 
-        if (secim == 1) {
-            string ogrenciNo = satirOku("Ogrenci No: ");
-            string adSoyad = satirOku("Ad Soyad: ");
-            string kitapAdi = satirOku("Talep Edilen Kitap: ");
-            oduncKuyrugunaEkle(ogrenciNo, adSoyad, kitapAdi);
-            string kayitMesaji = "Kuyruga eklendi: " + ogrenciNo + " - " + adSoyad + " (" + kitapAdi + ")";
-            islemYigininaEkle(kayitMesaji);
-            cout << "[OK] Ogrenci odunc bekleme sirasina eklendi." << endl;
-        } else if (secim == 2) {
-            OgrenciDugum cikarilan;
-            if (siradakiOgrenciyiCikar(cikarilan)) {
-                cout << "[OK] Kitap teslim edildi ve ogrenci kuyruktan cikarildi: "
-                     << cikarilan.ogrenciNo << " - " << cikarilan.adSoyad
-                     << " | Kitap: " << cikarilan.talepEdilenKitap << endl;
-                islemYigininaEkle("Odunc verildi (Dequeue): " + cikarilan.ogrenciNo + " - " + cikarilan.talepEdilenKitap);
-            } else {
-                cout << "[Uyari] Bekleyen ogrenci kuyrugu bos, islem yapilamadi." << endl;
+        switch (secim) {
+            case 1: {
+                string ogrenciNo = satirOku("Ogrenci No: ");
+                string adSoyad = satirOku("Ad Soyad: ");
+                string kitapAdi = satirOku("Talep Edilen Kitap: ");
+                oduncKuyrugunaEkle(ogrenciNo, adSoyad, kitapAdi);
+                string kayitMesaji = "Kuyruga eklendi: " + ogrenciNo + " - " + adSoyad + " (" + kitapAdi + ")";
+                islemYigininaEkle(kayitMesaji);
+                cout << "[OK] Ogrenci odunc bekleme sirasina eklendi." << endl;
+                break;
             }
-        } else if (secim == 3) {
-            bekleyenKuyruguListele();
-        } else if (secim == 4) {
-            islemGecmisiniListele();
-        } else if (secim == 5) {
-            string enUstIslem;
-            if (sonIslemiGor(enUstIslem)) {
-                cout << "[Stack Top/Peek] En son islem: " << enUstIslem << endl;
-            } else {
-                cout << "[Uyari] Islem gecmisi yigini bos." << endl;
+            case 2: {
+                OgrenciDugum cikarilan;
+                if (siradakiOgrenciyiCikar(cikarilan)) {
+                    cout << "[OK] Kitap teslim edildi ve ogrenci kuyruktan cikarildi: "
+                         << cikarilan.ogrenciNo << " - " << cikarilan.adSoyad
+                         << " | Kitap: " << cikarilan.talepEdilenKitap << endl;
+                    islemYigininaEkle("Odunc verildi (Dequeue): " + cikarilan.ogrenciNo + " - " + cikarilan.talepEdilenKitap);
+                } else {
+                    cout << "[Uyari] Bekleyen ogrenci kuyrugu bos, islem yapilamadi." << endl;
+                }
+                break;
             }
-        } else if (secim == 6) {
-            string geriAlinan;
-            if (islemYiginindanCikar(geriAlinan)) {
-                cout << "[OK] Yigindan cikarilan (geri alinan) islem: " << geriAlinan << endl;
-            } else {
-                cout << "[Uyari] Geri alinacak islem yok, yigin bos." << endl;
+            case 3:
+                bekleyenKuyruguListele();
+                break;
+            case 4:
+                islemGecmisiniListele();
+                break;
+            case 5: {
+                string enUstIslem;
+                if (sonIslemiGor(enUstIslem)) {
+                    cout << "[Stack Top/Peek] En son islem: " << enUstIslem << endl;
+                } else {
+                    cout << "[Uyari] Islem gecmisi yigini bos." << endl;
+                }
+                break;
             }
-        } else if (secim == 0) {
-            cout << "[Bilgi] Ana menuye donuluyor..." << endl;
-        } else {
-            cout << "[Hata] Gecersiz secim yaptiniz. Lutfen 0-6 arasinda bir deger girin." << endl;
+            case 6: {
+                string geriAlinan;
+                if (islemYiginindanCikar(geriAlinan)) {
+                    cout << "[OK] Yigindan cikarilan (geri alinan) islem: " << geriAlinan << endl;
+                } else {
+                    cout << "[Uyari] Geri alinacak islem yok, yigin bos." << endl;
+                }
+                break;
+            }
+            case 0:
+                cout << "[Bilgi] Ana menuye donuluyor..." << endl;
+                break;
+            default:
+                cout << "[Hata] Gecersiz secim yaptiniz. Lutfen 0-6 arasinda bir deger girin." << endl;
+                break;
         }
     } while (secim != 0);
 }
