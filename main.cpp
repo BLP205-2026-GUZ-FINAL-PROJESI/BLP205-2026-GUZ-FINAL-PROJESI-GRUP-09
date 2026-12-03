@@ -8,7 +8,6 @@
 
 using namespace std;
 
-// Modul 1 icin baslangic kitap ve duyuru verilerini yukler
 void baslangicVerileriniYukle() {
     if (kitapListesiBasGetir() == nullptr) {
         kitapEkleSona(103, "Suc ve Ceza", "Dostoyevski", 687);
